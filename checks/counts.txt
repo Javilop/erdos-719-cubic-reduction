@@ -1,0 +1,10 @@
+Top prescriptions and pair cuts: (45, 176)
+Book options checked, possible contacts: (288, 12)
+Groups at a book: 39051
+Cross exchanges by overlap, forced clashes: ([192, 640, 128], 192)
+Third-owner demands: 62
+Partial functions: 3413
+Valid pivots by number of core points: [5, 5, 30, 50, 25, 5]
+Tip graphs, changed, alternating set nonempty: (9216, 1530, 7585)
+Arithmetic spot checks: 10002
+Negative tests rejected: 10

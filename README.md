@@ -1,0 +1,32 @@
+# A cubic reduction for triple covers
+
+[Article](paper.pdf) · [LaTeX](paper.tex) · [Local checks](checks/README.md) · [GitHub Actions](https://github.com/Javilop/erdos-719-cubic-reduction/actions/workflows/verify.yml)
+
+For a family of four-element sets let $\tau$ count the minimum triples needed to hit each set by inclusion. Let $M$ be a maximum packing with no repeated triple, of size $m=\nu$. A member outside $M$ is private to a row when it shares a triple with just that row of the packing. A row is weak if it has at most one private member.
+
+**Theorem 1.** If the inequality $\tau\le 3\nu$ fails in a family admitting such a packing with at most $\ell$ weak rows, for a positive integer $\ell$, it already fails in a subfamily with that property, packing size at most $10^6\ell^3$ and at most six times its packing size in points.
+
+**Theorem 2.** When every row is rich, put $d=3m-\tau$. Then $d\ge 0$, and all but at most $1000d^2+15d$ rows are full with isolated supports. A full row and its private members are the five four-sets on a five-point support. Isolation means that this support shares no triple with another full support.
+
+For arbitrary $M$ remove the members touching its $p$ weak rows. If the remaining packing has at least $1015p^2$ rows that are nonfull or have a nonisolated full support, the original family satisfies the inequality. See Section 19 for the connection to [Erdős Problem 719](https://www.erdosproblems.com/719). This is a partial result. The finite reduction concerns the four-set case of [Aharoni and Zerbib, Conjecture 1.10](https://arxiv.org/abs/1611.07497). It controls the size of a witness for each fixed parameter. Arbitrary subfamilies need not be the family of all tetrahedra of a triple system.
+
+## Guide to the proof
+
+- Sections 3–8 set up the local costs and count rows receiving requests.
+- Sections 9–13 partition receivers by a tip and a pair. A five-for-four exchange and a simultaneous selection give the quadratic estimate.
+- Sections 14–16 use the five possible choices of a row on an isolated full support. The remaining contact triples can be counted in cubic order.
+- Sections 17–18 use a bipartite matching to discard exterior points while preserving the covering number, packing and number of weak rows.
+
+## Verification
+
+The general proofs are written. One input, the [selection lemma](https://github.com/Javilop/erdos-719-single-replacements/tree/b705824bd5c0db395b4b46728a6eb608235197f3), has a Lean proof. This repository provides direct checks of local arguments. A green run means the local checks and file hashes match. It does not certify the full theorems in Lean.
+
+```sh
+python3 -B checks/verify.py
+```
+
+All files other than the manifest are recorded in [SHA256SUMS](SHA256SUMS).
+
+## Credits and licensing
+
+Javi Lopez directed the investigation with extensive assistance from OpenAI Codex for mathematics, searches, programming, tests and preparation and revision of the text. See [sources](THIRD-PARTY-NOTICES.md), [citation](CITATION.cff), [MIT for code](LICENSE) and [CC BY 4.0 for text and data](LICENSE-DATA).
