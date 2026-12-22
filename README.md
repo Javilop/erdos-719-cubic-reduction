@@ -17,9 +17,13 @@ For arbitrary $M$ remove the members touching its $p$ weak rows. If the remainin
 - Sections 14–16 use the five possible choices of a row on an isolated full support. The remaining contact triples can be counted in cubic order.
 - Sections 17–18 use a bipartite matching to discard exterior points while preserving the covering number, packing and number of weak rows.
 
+## The five-for-four exchange
+
+The [formal proof](formal/Crossing.lean) checks the ten intersections in Section 11 and constructs a larger packing when the spare points differ. For a maximum packing this forces coincidence and gives the endpoint bound. The same proof covers the reversed two-cycle exchange in Section 13 of *Three weak rows*. Obtaining the crossings and the subsequent payments are written arguments. See the [proof guide and reproduction commands](formal/README.md).
+
 ## Verification
 
-The general proofs are written. One input, the [selection lemma](https://github.com/Javilop/erdos-719-single-replacements/tree/b705824bd5c0db395b4b46728a6eb608235197f3), has a Lean proof. This repository provides direct checks of local arguments. A green run means the local checks and file hashes match. It does not certify the full theorems in Lean.
+The general proofs are written. One input, the [selection lemma](https://github.com/Javilop/erdos-719-single-replacements/tree/b705824bd5c0db395b4b46728a6eb608235197f3), has a Lean proof. This repository provides direct checks of local arguments. The jobs test the paper examples, file hashes and the formal exchange above. It does not certify the full theorems in Lean.
 
 ```sh
 python3 -B checks/verify.py
@@ -30,3 +34,5 @@ All files other than the manifest are recorded in [SHA256SUMS](SHA256SUMS).
 ## Credits and licensing
 
 Javi Lopez directed the investigation with extensive assistance from OpenAI Codex for mathematics, searches, programming, tests and preparation and revision of the text. See [sources](THIRD-PARTY-NOTICES.md), [citation](CITATION.cff), [MIT for code](LICENSE) and [CC BY 4.0 for text and data](LICENSE-DATA).
+
+The [formal directory](formal/) is licensed under [Apache 2.0](formal/LICENSE-APACHE). The article is unchanged.
