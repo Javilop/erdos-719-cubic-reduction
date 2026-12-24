@@ -32,7 +32,7 @@ Run in this directory with Lean 4.36.0 and Python 3.10 or later.
 
 ```sh
 python3 -B controls.py
-lake exe cache get Mathlib.Data.Finset.Card
+lake exe cache get Mathlib.Data.Finset.Card Mathlib.Combinatorics.Hall.Finite Mathlib.Data.Finset.Max Mathlib.Data.Fintype.Prod Mathlib.Combinatorics.Enumerative.DoubleCounting
 lake build
 bash ci/check.sh
 ```
@@ -40,3 +40,7 @@ bash ci/check.sh
 The Python script checks named small families by direct subset search. Up to renaming there are seven identifications of z,z′ with p,p′, two choices of y relative to x, and three choices of g relative to K and u. All thirty unequal-mate profiles extend a packing with a retained row. With equal mates the eight profiles having g in K block augmentation, while four with g outside K still allow it. For each positive unequal-mate profile the script changes the support of each replacement in turn by adding one packed owner. All 150 such small families have no larger packing. The negative tests concern the exchange hypotheses, not the global conjecture.
 
 The formal check inspects the axioms of 6 declarations in `Crossing.Arrow`, reruns the original source, requires rejection of 3 changed conclusions and performs a fresh kernel replay. A rejected edit shows the original proof no longer establishes the modified statement.
+
+## Point reductions
+
+See [the supplementary proof guide](../CHECKING.md) for all 29 additional modules. The commands above also run the [point audit](PointAudit.lean), check the 158 axiom reports, test the 12 interfaces, reject 34 modified signatures and run the second fresh replay.

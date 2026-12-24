@@ -1,4 +1,4 @@
-name: Check local configurations
+name: Check local configurations and point bounds
 on:
   workflow_dispatch:
 permissions:
@@ -37,7 +37,7 @@ jobs:
           if-no-files-found: error
 
   formal:
-    name: Crossing, axiom checks and fresh replay
+    name: Crossing, point reductions, axiom checks and two fresh replays
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:

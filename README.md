@@ -10,6 +10,16 @@ For a family of four-element sets let $\tau$ count the minimum triples needed to
 
 For arbitrary $M$ remove the members touching its $p$ weak rows. If the remaining packing has at least $1015p^2$ rows that are nonfull or have a nonisolated full support, the original family satisfies the inequality. See Section 19 for the connection to [Erdős Problem 719](https://www.erdosproblems.com/719). This is a partial result. The finite reduction concerns the four-set case of [Aharoni and Zerbib, Conjecture 1.10](https://arxiv.org/abs/1611.07497). It controls the size of a witness for each fixed parameter. Arbitrary subfamilies need not be the family of all tetrahedra of a triple system.
 
+## Point bounds · 24 December 2026
+
+[Supplement](Points.pdf) · [LaTeX source](Points.tex) · [Lean endpoints](formal/PointAudit.lean) · [Proof guide and verification](CHECKING.md)
+
+A minimum violation among subfamilies with at most $\ell$ weak rows in some maximum packing has at most **$3m$ points** in the four-set case. This halves the previous $6m$ upper bound. Without the weak-row restriction, a minimum violation has at most **$2m$ points**. The second assertion concerns a different minimum. It does not give $2m$ in Theorem 1.
+
+The proof bounds the points exclusive to any two rows together and controls private replacements at points outside the packing. The latter uses strict Hall inequalities in the restricted case and a sequence of one-row exchanges in the unrestricted case. [Theorem B](Points.pdf#page=2) gives an additional unconditional reduction to an induced subfamily, preserving the original packing and all cover budgets.
+
+The supplement proves these point reductions in Lean. The census in Sections 3–17 giving the bound on $m$ in terms of $\ell$ still requires the written arguments. [Census.lean](formal/Census.lean) lists its inputs and derives their numerical consequences.
+
 ## Guide to the proof
 
 - Sections 3–8 set up the local costs and count rows receiving requests.
@@ -23,7 +33,7 @@ The [formal proof](formal/Crossing.lean) checks the ten intersections in Section
 
 ## Verification
 
-The general proofs are written. One input, the [selection lemma](https://github.com/Javilop/erdos-719-single-replacements/tree/b705824bd5c0db395b4b46728a6eb608235197f3), has a Lean proof. This repository provides direct checks of local arguments. The jobs test the paper examples, file hashes and the formal exchange above. It does not certify the full theorems in Lean.
+The proofs of the original counting results are written. One input, the [selection lemma](https://github.com/Javilop/erdos-719-single-replacements/tree/b705824bd5c0db395b4b46728a6eb608235197f3), has a Lean proof. This repository provides direct checks of local arguments. The jobs test the paper examples and file hashes, then check the formal exchange and the point reductions in the supplement.
 
 ```sh
 python3 -B checks/verify.py
@@ -35,4 +45,4 @@ All files other than the manifest are recorded in [SHA256SUMS](SHA256SUMS).
 
 Javi Lopez directed the investigation with extensive assistance from OpenAI Codex for mathematics, searches, programming, tests and preparation and revision of the text. See [sources](THIRD-PARTY-NOTICES.md), [citation](CITATION.cff), [MIT for code](LICENSE) and [CC BY 4.0 for text and data](LICENSE-DATA).
 
-The [formal directory](formal/) is licensed under [Apache 2.0](formal/LICENSE-APACHE). The article is unchanged.
+The [formal directory](formal/) is licensed under [Apache 2.0](formal/LICENSE-APACHE). The original article is unchanged. Claude assisted with critical readings and finite tests of the supplement.

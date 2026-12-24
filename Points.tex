@@ -1,0 +1,411 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=32mm,right=32mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,multirow,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Points in a minimum violation},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\linespread{1.40}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-cubic-reduction}{\texttt{github.com/Javilop/erdos-719-cubic-reduction}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Face covers}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 24 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\tta}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Points in a minimum violation\par}
+{\large Javi Lopez}\hfill 24 December 2026\par
+
+\heading{Question}
+Can a violation of the face-cover bound require many
+points compared with its packing number? In the four-set case
+the reduction in~\cite{cube} used $6m$ points. We give bounds
+of $3m$ and $2m$ under two different minimality assumptions.
+
+\sect{1}{Statements}
+Let $\F$ be a finite family of $(r+1)$-sets. A face is an $r$-set.
+Put $\tau=\tau(\F)$ for the minimum number of faces covering
+$\F$ by inclusion. Two members \emph{touch} if they share a
+face, including when equal. A packing consists of members
+that pairwise avoid touching. Fix a maximum packing $M$,
+of size $m=\nu(\F)$. Its members are called rows. Each
+member of $\F$ touches at least one row, called an owner.
+A member outside $M$ with just one owner is \emph{private}
+to that row. A row is weak if it has at most one private member.
+
+Fix $\ell\ge0$. Say that $\F$ is \emph{minimum with restriction}
+if $\tau>r\nu$, the given $M$ has at most $\ell$ weak rows
+and no subfamily with smaller packing number violates the
+bound with such a maximum packing. For \emph{unrestricted
+minimum} omit the condition on weak rows throughout.
+
+\heading{Theorem A}
+For $r\ge3$ the following bounds hold.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Minimum & Points in $M$ & Points in $\F$\\
+\midrule
+With restriction & $2m+r-3$ & $3m+r-3$\\
+Unrestricted & $2m+r-3$ & $2m+r-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last line a maximum packing chosen to maximize the
+size of its union uses every point of $\F$. We use no such
+claim in the first line. The inequality for four-sets
+is the case $k=4$ of the codimension-one covering conjecture
+of Aharoni and Zerbib~\cite{az}. For larger $k=r+1$ our reference
+factor is always $r$.
+
+\newsec{2}{A bound without minimality}
+Write $C=\bigcup M$. Denote by $c_R$ the number of members
+private to $R\in M$. Use $B+z$ for $B\cup\{z\}$ and $R-a$
+for $R\ol \{a\}$. An \emph{exterior} point lies in
+$\bigcup\F$ but outside $C$.
+
+\heading{Theorem B}
+Let $r\ge1$ and $t\ge2$ be integers. For every $\F,M$
+as above, some set of at most $(r+1+t)m$ points induces a
+subfamily with the same maximum packing $M$, the same $\tau$
+and the same value of $\min(t,c_R)$ at every row.
+
+\heading{Exterior pages}
+Every member through an exterior point $z$ is $B+z$ with
+$B$ a face of a row $R$. This row is unique, since two rows
+cannot share $B$. Two private members at one row must touch
+or they could replace that row together. Hence pages
+$B+z,B'+z'$ at the same row with different exterior points have
+$B=B'$. If the row has two such points, all its exterior
+pages have the same base by comparison with those two.
+
+For $S\subseteq M$ let $N(S)$ be the set of exterior points
+in the private members of its rows. Choose $S$ minimizing
+\[
+             |N(S)|+t|M\ol  S|.
+\]
+Comparing with $\varnothing$ gives $|N(S)|\le t|S|$.
+Comparing with $S\cup U$, for $U\subseteq D=M\ol  S$,
+gives $|N(U)\ol  N(S)|\ge t|U|$.
+By Hall's theorem we may assign each row of $D$ exactly $t$
+of its own points outside $N(S)$, all assignments distinct.
+Indeed, replace each row by $t$ copies and use the same
+neighbours for each copy.
+
+Retain every member in $C\cup N(S)$ and one page per
+assignment. Call the resulting family $K$. Its union has
+at most $(r+1)m+t|S|+t|D|$ points. All rows of $S$ retain
+their lists and every row of $D$ retains at least $t$ pages.
+
+\newsec{3}{Lifting a cover and deleting a point}
+Each assigned tip occurs in exactly one member of $K$. In a
+cover of $K$, replace any face using such a tip by its base.
+If the face covers nothing, simply discard it. No other member
+can lose coverage. Each omitted member has an assigned base
+since it uses an exterior point outside $N(S)$ and its owner
+in $D$ has at least two different exterior tips. Thus
+$\tau(K)=\tau(\F)$. Passing from $K$ to the family induced on
+its union preserves these conclusions by inclusion. This
+proves Theorem B.
+
+\heading{Claim 1}
+In a minimum violation with restriction there are at most
+$m$ exterior points. This holds for $r\ge1$.
+
+Suppose $|N(M)|>m$. Minimize the same expression with $t=1$
+and choose a largest minimizer $S$. We have $D\ne\varnothing$
+by comparison with $\varnothing$. For every nonempty $U\subseteq D$,
+\[
+                 |N(U)\ol  N(S)|\ge |U|+1 .
+\]
+Call the points in $N(D)\ol N(S)$ free. Every row of $D$
+has at least two free tips and therefore one exterior base.
+
+Call a row of $D$ fragile if it has exactly two private members.
+There are at most $2|D|$ incidences of free tips with fragile
+rows, and at least $|D|+1$ free tips. Choose $z$ with at most
+one fragile neighbour. If there is one, take it as $R$.
+Otherwise take any row of $D$ using $z$. Assign $z$ to $R$.
+The strict inequality above gives Hall's condition on the
+other rows even after forbidding $z$.
+
+Build $K$ again with one page per assignment. Every row of $D$
+had two free tips before this operation, so the argument at
+the top of this page still gives $\tau(K)=\tau(\F)$. Here
+$K$ is used only to compare cover costs. The restriction
+on weak rows will be checked in a different family.
+
+\newsec{4}{Keeping the weak-row restriction}
+Write $P=B+z$ for the assigned page at $R$. Form $H$ from
+$\F$ by removing every member containing $z$ or containing
+$B$. Its packing number is $m-1$. Indeed the other $m-1$
+rows remain, and every packing in $H$ extends by $P$.
+In $K$ the only member through $z$ is $P$. Thus every
+member of $K\ol  H$ contains $B$, and
+\[
+        \tau(\F)=\tau(K)\le1+\tau(H).
+\]
+In particular $\tau(H)>r(m-1)$.
+
+A private member at another row cannot contain $B$ as this
+would give $R$ as an owner. A private member through $z$ must
+belong to a row of $D$. Any other row of $D$ losing such a
+member had at least three, and can lose only one because
+its exterior base is unique. Every surviving private member
+is still private to its row in $M\ol \{R\}$.
+This contradicts minimality and proves Claim 1.
+
+\heading{Claim 2}
+For any nonempty $I\subseteq M$, the members touching
+at least one row of $I$ cost more than $r|I|$ faces to cover.
+
+Indeed, deleting those members leaves the other rows as a
+maximum packing by extension with $I$. Those rows retain
+all their private members. Minimality therefore gives a
+cover of the remainder within $r(m-|I|)$ faces.
+
+\heading{Connectedness}
+Join two rows sharing $r-1$ points. All owners of each member
+belong to one component. Two distinct owners contain distinct
+faces of that member, which meet in $r-1$ points. If the graph
+splits, partition $\F$ by the component of its owners. Each
+part retains its own rows as a maximum packing by extension
+with the other rows. It retains all their private members.
+Every part would have a cover within its own budget by
+minimality, a contradiction. This is the component argument
+of~\cite{par,small} with the restriction kept.
+
+\newsec{5}{The last two rows}
+From here on $r\ge3$. At a row $R$ a contact in direction
+$a$ is a member of the form $R-a+w$, with $w\notin R$.
+Buying the label $R-a$ covers the entire direction.
+
+\heading{Two directions}
+A pairwise touching family of contacts in two given directions
+$a,b$ has a common face. If only one occurs, take its label.
+Otherwise contacts in different directions must add the same
+point $w$, so all add $w$. Use $(R\ol \{a,b\})+w$.
+
+Buy all but two of the $r+1$ labels at $R$. These $r-1$
+faces cover $R$ itself. If all remaining contacts were
+private, the preceding observation would finish within $r$
+faces, contrary to Claim 2. Thus among \emph{any} two
+directions there is a contact with a second owner.
+This extends the one-row check in~\cite[Section 4]{small}.
+
+\heading{Claim 3}
+For rows $R\ne V$, put $W=\bigcup(M\ol \{R,V\})$. Then
+\[
+                       |(R\cup V)\ol  W|\le2 .
+\]
+First, no row has two points unique to it. Otherwise leave
+two directions other than these points unpaid. All remaining
+contacts contain both points and cannot have a second owner.
+
+Next, $|R\ol  W|\le2$. If this fails, no row in the
+rest can share $r-1$ points with $R$. Choose two points
+of $R\ol  V$, possible by packing, and leave two
+directions other than these points unpaid. Even $V$ cannot
+own an unpaid contact containing both. The same bound holds
+at $V$.
+
+If Claim 3 fails, each row therefore has two points outside
+$W$, with exactly one in common. Write these pairs as
+$\{x,u\}$ and $\{x,v\}$ respectively. Leaving two directions
+at $R$ other than $x,u$ forces a contact with $V$, so
+$|R\cap V|=r-1$. Put $B=R\cap V$ and choose $a\in B-x$.
+
+\newsec{6}{A two-row exchange}
+Write $R=B+u+y$, $V=B+v+z$. At $R$ leave directions $a,y$
+unpaid and at $V$ leave $a,z$ unpaid. This costs $2r-2$.
+Unpaid contacts at $R$ contain $x,u$, and those at $V$
+contain $x,v$. No third row can own any of them. The only
+possible unpaid member touching both is $T=B+u+v$, since a
+mutual contact contains all $r-1$ points of $B$.
+
+If the unpaid contacts at one side are pairwise touching,
+one face covers them. Those still unpaid at the other side
+are private and another face covers them. This contradicts
+Claim 2. In all remaining cases $T$ occurs and each side has
+an unpaid private member avoiding $T$, say $P$ at $R$ and
+$Q$ at $V$. Necessarily $P$ omits $a$ and contains $u,y$
+but misses $v$. Indeed omitting $y$ leaves a face of $T$,
+and retaining $v$ when omitting $a$ also leaves a face of $T$.
+Similarly $Q$ omits $a$, contains $v,z$ and misses $u$.
+
+\heading{First face}
+$P$ and $Q$ touch, since otherwise $T,P,Q$ could replace
+$R,V$ together. Therefore $P-u=Q-v$. Fixing one of the
+two members and varying the other shows that this face
+covers \emph{all} unpaid contacts avoiding $T$.
+
+\heading{Second face}
+Every other unpaid contact contains $T-a$. Indeed, let $S$
+be private to $R$ and touch $T$. If $a\notin S$ we are done.
+Otherwise $S$ omits $y$ and must touch $P$, so $P-y\subseteq S$.
+Now $y\in Q$ because $P-u=Q-v$. As $y\notin V$, we have
+$Q-y\subseteq V$. Hence $S$ and $V$ contain the $r-1$ points
+of $P\ol \{u,y\}$ as well as $a\notin P$. This contradicts
+privacy. The proof at $V$ interchanges the sides.
+
+The two faces bring the total to $2r$, contradicting Claim 2.
+This proves Claim 3.
+
+For example, for four-sets write $B=\{a,x\}$. In the exchange
+case the two faces are especially simple.
+\[
+ \begin{array}{c@{\qquad}c@{\qquad}c}
+ R=axuy & V=axvz & T=axuv\\
+ P=xuyz & Q=xvzy & \text{faces } xyz,\;xuv .
+ \end{array}
+\]
+
+\newsec{7}{The packing bound and the unrestricted case}
+There are at least three rows. Indeed $\F$ is nonempty,
+a single row cannot have two unique points, and two rows
+alone would each have at least two such points. Order the
+rows by starting anywhere and always adding a neighbour.
+The first $m-2$ rows use at most $r+1+2(m-3)$ points.
+Claim 3 limits the last two together to two more. Thus
+\[
+                   \left|\bigcup M\right|\le 2m+r-3 .
+\]
+Claim 1 proves the restricted line of Theorem A.
+
+Now assume unrestricted minimality. Among maximum packings
+take $M$ with largest union. We give an exchange proof related
+to the one for triples in~\cite[Lemma 5]{links}. Call points
+in at least two rows fixed. Suppose $z$ is exterior and
+$P=B+z$ is a member. Its unique owner has the form $R=B+d$.
+Swapping $R$ for $P$ gives a maximum packing. The point $d$
+occurred only once, since otherwise the union grows.
+
+\heading{Claim 4}
+All points of $B$ are fixed.
+
+Suppose $w\in B$ occurs only in $R$. Take distinct
+$i,j\in B-w$. At $P$ buy its $r-1$ labels other than
+$P-i,P-j$. An unpaid contact contains $z,w$ and omits
+one of $i,j$. Its owner in the original packing is $R$
+since it contains $z$ and the remaining face uses $w$.
+It must therefore replace the omitted point by $d$.
+The face $(P\ol \{i,j\})+d$ covers both possibilities.
+This contradicts Claim 2 at $P$ in the swapped packing.
+
+In this argument a swap can change the number of weak rows.
+This is why we use unrestricted minimality. The swap preserves
+the size of the union, the fixed points and the fixed part
+of every row, following that row through the swap.
+
+\newsec{8}{Reaching the missing points}
+Label the original rows. Allow any finite sequence of the
+swaps on the previous page, each time using a point then
+exterior. Every intermediate packing is still maximum with
+largest union. By Claim 4 every label that can move has
+exactly $r$ fixed points, unchanged through every sequence.
+
+Write $I$ for the original rows whose labels can move and
+$B_i$ for the fixed face of $i\in I$. For each such $i$
+its original row has the form $B_i+d_i$. Just after the first
+move of $i$ in a sequence moving it, $d_i$ is exterior.
+Consequently any member through $d_i$ has the form
+$B_j+d_i$ for some $j\in I$. To see this, take its owner
+in the new packing and extend the sequence by the available
+swap. Claim 4 identifies its base as the original fixed
+face at that label.
+
+Every member touching an original row of $I$ therefore
+contains one of the $B_j$. It contains $B_i$ or it uses $d_i$. If any exterior point
+existed, $I$ would be nonempty and $|I|$ faces would cover
+all these members, contradicting Claim 2. This proves the
+unrestricted line of Theorem A.
+
+\heading{Consequence for four-sets}
+Take any violating family with some maximum packing having
+at most $\ell$ weak rows. Choose a subfamily with minimum
+packing number among such violations. For $\ell\ge1$ the
+counting argument of~\cite[Sections 3--17]{cube}, together
+with Theorem A, gives
+\[
+               m\le 855050\,\ell^3,\qquad
+               \left|\bigcup\F\right|\le3m .
+\]
+Here $\F$ denotes the chosen subfamily. The numerical
+constant already occurs in Section 17 of that article.
+The point bound halves the previous upper bound. The resulting
+family need not be the family of all tetrahedra of a triple
+system. This leaves the general Erdős--Sauer problem open.
+
+\newsec{9}{Verification and sources}
+The \href{https://github.com/Javilop/erdos-719-cubic-reduction/blob/main/formal/PointAudit.lean}{Lean statements}
+use finite sets and literal face budgets. They quantify
+over arbitrary underlying types with decidable equality.
+Theorems A and B have Lean proofs, as do the local two-row
+bound and the assertion about a packing of largest union.
+The proof of Theorem B does not require the covering
+inequality to fail.
+
+The Lean theorem \texttt{PointAudit.conditional\_cubic}
+checks the arithmetic from the census in~\cite{cube}. The structural
+estimates used as its inputs still rely on the written
+proof in that paper. In its choice argument each owner
+uses a different face of the contact, so there are at most
+four owners. This limitation has no role in Theorems A or B.
+
+\heading{Authorship}
+Javi Lopez directed the project. OpenAI Codex developed the
+arguments, wrote the Lean proofs and prepared the text.
+Claude assisted with critical readings and finite tests.
+The author takes responsibility for the result.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+Conjecture 1.10.
+\bibitem{par} A. Parker.
+\href{https://arxiv.org/abs/2406.06501}{New bounds on a generalization of Tuza's conjecture}.
+Electronic Journal of Combinatorics \textbf{32} (2025), P2.20.
+\bibitem{small} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-small-packings/blob/07bee487fa47143ce78e1e67630e7748acc6b923/paper.pdf}{Face covers for packings of size at most eight}.
+17 December 2026, Sections 3--5.
+\bibitem{links} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/paper.pdf}{Pair covers of triples and triple covers of four-sets}.
+17 December 2026, Section 7.
+\bibitem{cube} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-cubic-reduction/blob/a3ad80d631d23c339ff805259d671dce561f860c/paper.pdf}{A cubic reduction for triple covers}.
+18 December 2026. See also the
+\href{https://github.com/Javilop/erdos-719-single-replacements/blob/b705824bd5c0db395b4b46728a6eb608235197f3/formal/OneSelection.lean}{four-owner choice lemma}.
+\end{thebibliography}
+\endgroup
+\end{document}

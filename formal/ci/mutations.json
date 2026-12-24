@@ -1,0 +1,162 @@
+{
+  "truncate": [
+    [
+      "r + 1 + t",
+      "r + t"
+    ],
+    [
+      "min t (count r F",
+      "min (t + 1) (count r F"
+    ],
+    [
+      "↔ Budget r F k",
+      "↔ Budget r F (k+1)"
+    ]
+  ],
+  "six": [
+    [
+      "6 * M.card",
+      "5 * M.card"
+    ],
+    [
+      "count 3 F M R ≤ 1",
+      "count 3 F M R ≤ 2"
+    ],
+    [
+      "↔ Budget 3 F k",
+      "↔ Budget 3 F (k+1)"
+    ],
+    [
+      "Pack 3 (F.filter",
+      "Pack 2 (F.filter"
+    ]
+  ],
+  "basic": [
+    [
+      "3 * N.card + r",
+      "2 * N.card + r"
+    ],
+    [
+      "weak r H N ≤ ℓ",
+      "weak r H N < ℓ"
+    ],
+    [
+      "¬ Budget r H",
+      "Budget r H"
+    ]
+  ],
+  "restricted": [
+    [
+      "3 * N.card + r",
+      "2 * N.card + r"
+    ],
+    [
+      "weak r H N ≤ ℓ",
+      "weak r H N < ℓ"
+    ],
+    [
+      "¬ Budget r H",
+      "Budget r H"
+    ]
+  ],
+  "pair": [
+    [
+      "id).card ≤ 2",
+      "id).card ≤ 1"
+    ],
+    [
+      "R ∪ V",
+      "R ∩ V"
+    ],
+    [
+      "(M.erase R).erase V",
+      "(M.erase R).erase R"
+    ]
+  ],
+  "three": [
+    [
+      "(H.biUnion id).card ≤ 3 * N.card",
+      "(H.biUnion id).card ≤ 3 * N.card - 1"
+    ],
+    [
+      "weak 3 H N ≤ ℓ",
+      "weak 3 H N < ℓ"
+    ],
+    [
+      "3 * N.card) ∧",
+      "4 * N.card) ∧"
+    ],
+    [
+      "N.card ≤ M.card",
+      "N.card < M.card"
+    ]
+  ],
+  "best": [
+    [
+      "F.biUnion id = M.biUnion id",
+      "F.biUnion id ≠ M.biUnion id"
+    ],
+    [
+      "F.biUnion id = M.biUnion id",
+      "F = M"
+    ]
+  ],
+  "unrestricted": [
+    [
+      "2 * N.card + r",
+      "N.card + r"
+    ],
+    [
+      "¬ Budget r H",
+      "Budget r H"
+    ],
+    [
+      "N.card ≤ M.card",
+      "N.card < M.card"
+    ]
+  ],
+  "two": [
+    [
+      "(H.biUnion id).card ≤ 2 * N.card",
+      "(H.biUnion id).card ≤ 2 * N.card - 1"
+    ],
+    [
+      "¬ Budget 3 H",
+      "Budget 3 H"
+    ],
+    [
+      "Pack 3 H N",
+      "Pack 2 H N"
+    ]
+  ],
+  "stability": [
+    [
+      "s ≤ 1000",
+      "s ≤ 999"
+    ],
+    [
+      "u ≤ 1015",
+      "u ≤ 1014"
+    ]
+  ],
+  "cubic_count": [
+    [
+      "855050",
+      "855049"
+    ]
+  ],
+  "conditional_cubic": [
+    [
+      "855050",
+      "855049"
+    ],
+    [
+      "(H.biUnion id).card ≤ 3",
+      "(H.biUnion id).card ≤ 2"
+    ],
+    [
+      "weak 3 H N ≤ ℓ",
+      "weak 3 H N < ℓ"
+    ]
+  ]
+}

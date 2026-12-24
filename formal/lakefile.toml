@@ -1,6 +1,6 @@
 name = "CrossingCheck"
 version = "1.0.0"
-defaultTargets = ["Crossing"]
+defaultTargets = ["Crossing","PointAudit"]
 moreLeanArgs = ["-s65536", "-DwarningAsError=true"]
 
 [[require]]
@@ -10,3 +10,8 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Crossing"
+
+[[lean_lib]]
+name = "PointAudit"
+roots = ["PointAudit"]
+globs = ["Allot","ExteriorBase","Lift","SelectPages","Compression","Surplus","Books","SafePlan","Minimum","Connected","DeleteTip","MinimumPoints","Critical","Anchors","Movement","Reach","Leaf","Direction","Last","Guards","Side","Group","Twin","DeletePair","PairLocal","LastPoints","Interfaces","Census","PointAudit"]

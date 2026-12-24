@@ -1,0 +1,108 @@
+import PointAudit
+
+/-! Target statements, tested against the compiled theorems. -/
+
+namespace PointAudit
+open Finset Exterior
+
+variable {α : Type*} [DecidableEq α] {F M : Finset (Finset α)} {r t ℓ : ℕ}
+
+-- truncate
+example (hu : ∀ T ∈ F, T.card = r + 1) (hm : Pack r F M) (ht : 2 ≤ t) :
+    ∃ V ⊆ F.biUnion id, V.card ≤ (r + 1 + t) * M.card ∧
+      Pack r (F.filter fun T => T ⊆ V) M ∧
+      (∀ R ∈ M, min t (count r (F.filter fun T => T ⊆ V) M R) = min t (count r F M R)) ∧
+      (∀ k : ℕ, Budget r (F.filter fun T => T ⊆ V) k ↔ Budget r F k) :=
+  PointAudit.truncate hu hm ht
+
+-- six
+example (hu : ∀ T ∈ F, T.card = 4) (hm : Pack 3 F M) :
+    ∃ V ⊆ F.biUnion id, V.card ≤ 6 * M.card ∧
+      Pack 3 (F.filter fun T => T ⊆ V) M ∧
+      (∀ R ∈ M, count 3 (F.filter fun T => T ⊆ V) M R ≤ 1 ↔ count 3 F M R ≤ 1) ∧
+      (∀ k : ℕ, Budget 3 (F.filter fun T => T ⊆ V) k ↔ Budget 3 F k) :=
+  PointAudit.six hu hm
+
+-- basic
+example (hr : 0 < r) (hu : ∀ T ∈ F, T.card = r + 1)
+    (hm : Pack r F M) (hw : weak r F M ≤ ℓ) (hf : ¬ Budget r F (r * M.card)) :
+    ∃ H ⊆ F, ∃ N : Finset (Finset α), Pack r H N ∧ weak r H N ≤ ℓ ∧
+      ¬ Budget r H (r * N.card) ∧ N.card ≤ M.card ∧ (H.biUnion id).card + 1 ≤ 3 * N.card + r :=
+  PointAudit.basic hr hu hm hw hf
+
+-- restricted
+example (hr : 3 ≤ r) (hu : ∀ T ∈ F, T.card = r + 1)
+    (hm : Pack r F M) (hw : weak r F M ≤ ℓ) (hf : ¬ Budget r F (r * M.card)) :
+    ∃ H ⊆ F, ∃ N : Finset (Finset α), Pack r H N ∧ weak r H N ≤ ℓ ∧
+      ¬ Budget r H (r * N.card) ∧ N.card ≤ M.card ∧ (H.biUnion id).card + 3 ≤ 3 * N.card + r :=
+  PointAudit.restricted hr hu hm hw hf
+
+-- pair
+example (hr : 3 ≤ r) (hu : ∀ T ∈ F, T.card = r + 1)
+    (hm : Pack r F M) (hw : weak r F M ≤ ℓ) (hf : ¬ Budget r F (r * M.card))
+    (hmin : ∀ H ⊆ F, ∀ N : Finset (Finset α), N.card < M.card →
+      Pack r H N → weak r H N ≤ ℓ → Budget r H (r * N.card))
+    (R V : Finset α) (hR : R ∈ M) (hV : V ∈ M) (hne : R ≠ V) :
+    ((R ∪ V) \ ((M.erase R).erase V).biUnion id).card ≤ 2 :=
+  PointAudit.pair hr hu hm hw hf hmin R V hR hV hne
+
+-- three
+example (hu : ∀ T ∈ F, T.card = 4)
+    (hm : Pack 3 F M) (hw : weak 3 F M ≤ ℓ) (hf : ¬ Budget 3 F (3 * M.card)) :
+    ∃ H ⊆ F, ∃ N : Finset (Finset α), Pack 3 H N ∧ weak 3 H N ≤ ℓ ∧
+      ¬ Budget 3 H (3 * N.card) ∧ N.card ≤ M.card ∧ (H.biUnion id).card ≤ 3 * N.card :=
+  PointAudit.three hu hm hw hf
+
+-- best
+example (hr : 3 ≤ r) (hu : ∀ T ∈ F, T.card = r + 1)
+    (hm : Pack r F M) (hf : ¬ Budget r F (r * M.card))
+    (hmin : ∀ H ⊆ F, ∀ N : Finset (Finset α), N.card < M.card →
+      Pack r H N → Budget r H (r * N.card))
+    (hb : ∀ N, Pack r F N → (N.biUnion id).card ≤ (M.biUnion id).card) :
+    F.biUnion id = M.biUnion id :=
+  PointAudit.best hr hu hm hf hmin hb
+
+-- unrestricted
+example (hr : 3 ≤ r) (hu : ∀ T ∈ F, T.card = r + 1)
+    (hm : Pack r F M) (hf : ¬ Budget r F (r * M.card)) :
+    ∃ H ⊆ F, ∃ N : Finset (Finset α), Pack r H N ∧
+      ¬ Budget r H (r * N.card) ∧ N.card ≤ M.card ∧ (H.biUnion id).card + 3 ≤ 2 * N.card + r :=
+  PointAudit.unrestricted hr hu hm hf
+
+-- two
+example (hu : ∀ T ∈ F, T.card = 4)
+    (hm : Pack 3 F M) (hf : ¬ Budget 3 F (3 * M.card)) :
+    ∃ H ⊆ F, ∃ N : Finset (Finset α), Pack 3 H N ∧
+      ¬ Budget 3 H (3 * N.card) ∧ N.card ≤ M.card ∧ (H.biUnion id).card ≤ 2 * N.card :=
+  PointAudit.two hu hm hf
+
+-- stability
+example {s t b d D N a u : ℕ}
+    (hD : D = d + b) (hb : b + t ≤ d)
+    (hs : s ≤ N + 4 * D) (hne : D = 0 → s = 0)
+    (hn : N ≤ (176 + 2 * 33) * (D * D)) (ha : a ≤ 14 * d)
+    (hu : u ≤ s + t + b + a) :
+    s ≤ 1000 * (d * d) ∧ s + t + b ≤ 1000 * (d * d) + d ∧ u ≤ 1015 * (d * d) :=
+  PointAudit.stability hD hb hs hne hn ha hu
+
+-- cubic_count
+example {m ℓ p s t b d D c : ℕ}
+    (hp : p ≤ ℓ) (hd : d < p) (hD : D = d + b)
+    (hb : b + t ≤ d) (hs : s ≤ 1000 * (d * d))
+    (hc : 2 * c ≤ (p + b) * (p + b))
+    (hm : m ≤ p + s + t + b + 14 * d + 6 * (s + t) + 16 * b +
+      24 * ((p + b) * s) + 9 * c + 16 * ((4 * D + 18 * D) * s) + 48 * (D * s)) :
+    m ≤ 855050 * (ℓ * ℓ * ℓ) :=
+  PointAudit.cubic_count hp hd hD hb hs hc hm
+
+-- conditional_cubic
+example {F M : Family α} {ℓ : ℕ}
+    (hu : ∀ T ∈ F, T.card = 4) (hm : Pack 3 F M) (hw : weak 3 F M ≤ ℓ)
+    (hf : ¬ Budget 3 F (3 * M.card))
+    (written : ∀ H ⊆ F, ∀ N, Minimal 3 H N ℓ → Census N.card ℓ) :
+    ∃ H ⊆ F, ∃ N : Family α, Pack 3 H N ∧ weak 3 H N ≤ ℓ ∧ ¬ Budget 3 H (3 * N.card) ∧
+      N.card ≤ M.card ∧ N.card ≤ 855050 * (ℓ * ℓ * ℓ) ∧
+      (H.biUnion id).card ≤ 3 * N.card :=
+  PointAudit.conditional_cubic hu hm hw hf written
+
+end PointAudit

@@ -5,10 +5,10 @@ authors:
   - family-names: Lopez
     given-names: Javi
 type: software
-version: "1.0.1"
+version: "1.1.0"
 license: [MIT, Apache-2.0]
 repository-code: "https://github.com/Javilop/erdos-719-cubic-reduction"
-date-released: 2026-12-22
+date-released: 2026-12-24
 preferred-citation:
   type: unpublished
   title: "A cubic reduction for triple covers"
