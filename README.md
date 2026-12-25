@@ -39,6 +39,8 @@ The proofs of the original counting results are written. One input, the [selecti
 python3 -B checks/verify.py
 ```
 
+A [separate verification guide](VERIFICATION-GUIDE-kkztr3.md) checks Theorem 2 and the census of Sections 14–17 step by step and matches the Lean statements to the paper.
+
 All files other than the manifest are recorded in [SHA256SUMS](SHA256SUMS).
 
 ## Credits and licensing
