@@ -14,3 +14,7 @@ python3 -B -u points.py 2>&1 | tee logs/points.txt
 leanchecker -v --fresh PointAudit 2>&1 | tee logs/kernel-PointAudit.txt
 grep -Fxq 'replaying PointAudit with --fresh' logs/kernel-PointAudit.txt
 echo 'Fresh replay of PointAudit including imports passed.'
+lean -j1 -s65536 -DwarningAsError=true PaperPoints.lean 2>&1 | tee logs/paper-points.txt
+grep -Fxq "'PaperPoints.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]" logs/paper-points.txt
+grep -Fxq "'PaperPoints.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]" logs/paper-points.txt
+echo 'The two point reductions match the literal triple statements.'

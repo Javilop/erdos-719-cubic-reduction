@@ -16,6 +16,8 @@ For arbitrary $M$ remove the members touching its $p$ weak rows. If the remainin
 
 A minimum violation among subfamilies with at most $\ell$ weak rows in some maximum packing has at most **$3m$ points** in the four-set case. This halves the previous $6m$ upper bound. Without the weak-row restriction, a minimum violation has at most **$2m$ points**. The second assertion concerns a different minimum. It does not give $2m$ in Theorem 1.
 
+[Compare the point statements with Theorem 1 and Theorem A](POINT-CLAUSES.md). The [literal triple check](formal/PaperPoints.lean) translates sharing a face, private membership, weak rows and the failure of every cover of the given size. The restricted conclusion keeps the weak-row constraint. The unrestricted conclusion drops it.
+
 The proof bounds the points exclusive to any two rows together and controls private replacements at points outside the packing. The latter uses strict Hall inequalities in the restricted case and a sequence of one-row exchanges in the unrestricted case. [Theorem B](Points.pdf#page=2) gives an additional unconditional reduction to an induced subfamily, preserving the original packing and all cover budgets.
 
 The supplement proves these point reductions in Lean. The census in Sections 3–17 giving the bound on $m$ in terms of $\ell$ still requires the written arguments. [Census.lean](formal/Census.lean) lists its inputs and derives their numerical consequences.
